@@ -10,6 +10,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guard: one line, at most 25 words and 200 characters.
+    assert "\n" not in LINE and len(LINE.split()) <= 25 and len(LINE) <= 200
     os.umask(0o022)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
